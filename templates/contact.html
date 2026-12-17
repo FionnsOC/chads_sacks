@@ -23,7 +23,7 @@
 {% block scripts %}
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
-        const W = 4000, H = 3000;     // pixel size of the map image: CHANGE to yours
+        const W = 780, H = 1008;     // pixel size of the map image: CHANGE to yours
 
         const map = L.map("map", { crs: L.CRS.Simple, zoomSnap: 0.25, maxZoom: 2 });
         const bounds = [[0, 0], [H, W]];
@@ -36,9 +36,17 @@
         // Leaflet counts y from the bottom, images from the top; this converts
         const toLatLng = (x, y) => [H - y, x];
 
+        // One place to define colour and legend text for each type
+        const TYPES = {
+            business: { color: "#C62828", label: "The business" },
+            vendor:   { color: "#1E6FD9", label: "Vendors" },
+        };
+
         const places = {{ places | tojson }};
         places.forEach(p => {
-            L.marker(toLatLng(p.x, p.y))
+            L.marker(toLatLng(p.x, p.y), {
+                icon: new L.Icon.Default({ className: "marker-" + p.type })
+            })
                 .addTo(map)
                 .bindPopup("<strong>" + p.name + "</strong><br>" + p.text);
         });
@@ -47,5 +55,15 @@
         map.on("click", e => {
             console.log("x:", Math.round(e.latlng.lng), "y:", Math.round(H - e.latlng.lat));
         });
+
+        const legend = L.control({ position: "bottomright" });
+        legend.onAdd = function () {
+            const div = L.DomUtil.create("div", "map-legend");
+            div.innerHTML = Object.values(TYPES).map(t =>
+                '<div><span class="legend-dot" style="background:' + t.color + '"></span>' + t.label + '</div>'
+            ).join("");
+            return div;
+        };
+        legend.addTo(map);
     </script>
 {% endblock %}

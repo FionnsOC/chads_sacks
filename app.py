@@ -108,11 +108,12 @@ def logout():
     return redirect(url_for("index"))
 
 PLACES = [
-    {"name": "Chad's Sacks", "x": 600, "y": 1000, "text": "Waterstreet 73, 1000 Waterdeep"},
-    {"name": "Herbs by Kevin", "x": 500, "y": 900, "text": "A short description"},
-    {"name": "Smith", "x": 400, "y": 800, "text": "A short description"},
-    {"name": "Florist", "x": 300, "y": 700, "text": "A short description"},
+    {"name": "Chad's Sacks", "type": "business", "x": 600, "y": 1000, "text": "Waterstreet 73, 1000 Waterdeep"},
+    {"name": "Herbs by Kevin", "type": "vendor", "x": 500, "y": 900, "text": "A short description"},
+    {"name": "Smith", "type": "vendor", "x": 400, "y": 800, "text": "A short description"},
+    {"name": "Florist", "type": "vendor", "x": 300, "y": 700, "text": "A short description"},
 ]
+
 
 @app.route("/contact")
 def contact():

@@ -218,6 +218,31 @@ address {
     border: 2px solid var(--nav-blue);
 }
 
+/* The default Leaflet pin is blue, so vendors need no change.
+   hue-rotate turns the blue pin towards red. */
+.marker-business {
+    filter: hue-rotate(150deg) saturate(2);
+}
+
+/* Legend box on the map */
+.map-legend {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0.5rem 0.8rem;
+    border-radius: 0.4rem;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
+    line-height: 1.7;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+    border: 1px solid #ffffff;
+}
+
 
 /* ==========================================================
    Balances PAGE ONLY (balances.html)
