@@ -2,17 +2,50 @@
 
 {% block title %}Contact{% endblock %}
 
-{% block content %}
+{% block head %}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+{% endblock %}
 
-    <img src="{{ url_for('static', filename='images/waterdeep_map.png') }}" alt="Map of Waterdeep">
+{% block content %}
+    <h2>Find us</h2>
+    <div id="map"></div>
 
     <section>
-            <h2>Address</h2>
-            <address>
-                Sword Coast Road 72<br>
-                4102 Waterdeep<br>
-                Sword Coast
-            </address>
+        <h2>Address</h2>
+        <address>
+            Waterstreet 73<br>
+            1000 Waterdeep<br>
+            Sword Coast
+        </address>
     </section>
+{% endblock %}
 
+{% block scripts %}
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        const W = 4000, H = 3000;     // pixel size of the map image: CHANGE to yours
+
+        const map = L.map("map", { crs: L.CRS.Simple, zoomSnap: 0.25, maxZoom: 2 });
+        const bounds = [[0, 0], [H, W]];
+
+        L.imageOverlay("{{ url_for('static', filename='images/waterdeep_map_clean.jpg') }}", bounds).addTo(map);
+        map.fitBounds(bounds);
+        map.setMinZoom(map.getBoundsZoom(bounds));        // can't zoom out further than the whole map
+        map.setMaxBounds(L.latLngBounds(bounds).pad(0.1)); // can't drag far off the map
+
+        // Leaflet counts y from the bottom, images from the top; this converts
+        const toLatLng = (x, y) => [H - y, x];
+
+        const places = {{ places | tojson }};
+        places.forEach(p => {
+            L.marker(toLatLng(p.x, p.y))
+                .addTo(map)
+                .bindPopup("<strong>" + p.name + "</strong><br>" + p.text);
+        });
+
+        // Helper for placing markers: click the map to log the coordinates
+        map.on("click", e => {
+            console.log("x:", Math.round(e.latlng.lng), "y:", Math.round(H - e.latlng.lat));
+        });
+    </script>
 {% endblock %}

@@ -213,6 +213,11 @@ address {
     font-style: normal;
 }
 
+#map {
+    height: 32rem;
+    border: 2px solid var(--nav-blue);
+}
+
 
 /* ==========================================================
    Balances PAGE ONLY (balances.html)
