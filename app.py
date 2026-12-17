@@ -24,11 +24,6 @@ def index():
     return render_template("index.html")
 
 
-@app.route("/contact")
-def contact():
-    return render_template("contact.html")
-
-
 # Private Routes
 @app.route("/how_it_works")
 def how_it_works():
